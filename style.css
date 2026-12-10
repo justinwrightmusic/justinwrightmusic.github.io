@@ -85,3 +85,18 @@ figcaption p { margin: 0; }
 
 /* keep tall photos from filling more than a screen */
 .row.one figure img { max-height: 85vh; width: auto; margin: 0 auto; }
+
+/* Squarespace-style layout grid (used on pages with overlapping/collage layouts) */
+.fe { --cw: min(1500px, 92vw); display: grid; column-gap: 11px; row-gap: 11px; margin: 0 0 2.5rem;
+  grid-template-columns: 0 repeat(24, minmax(0, 1fr)) 0;
+  grid-template-rows: repeat(var(--rows), minmax(calc(var(--cw) * var(--rsf)), auto)); }
+.feb { min-width: 0; display: flex; flex-direction: column; }
+.feb > *:first-child { margin-top: 0; }
+.feb.img figure { flex: 1; min-height: 0; margin: 0; display: flex; flex-direction: column; }
+.feb.img figure a { flex: 1; min-height: 0; display: block; }
+.feb.img img { width: 100%; height: 100%; object-fit: cover; max-height: none; }
+.feb .video, .feb .embed, .feb .bandcamp { width: 100%; }
+@media (max-width: 767px) {
+  .fe { display: flex; flex-direction: column; gap: 1.2rem; }
+  .feb.img img { height: auto; }
+}
