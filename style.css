@@ -20,7 +20,9 @@ a { color: inherit; }
 .site-header { position: sticky; top: 0; z-index: 10; background: rgba(255,255,255,.97); display: flex; align-items: center; justify-content: space-between; gap: 2rem; padding: 1.4rem var(--gutter); max-width: var(--max); margin: 0 auto; }
 .site-title { font-family: var(--heading); font-weight: 700; text-transform: uppercase; letter-spacing: .12em; font-size: 1.6rem; text-decoration: none; white-space: nowrap; }
 #site-nav { display: flex; align-items: center; gap: 1.4rem; flex-wrap: wrap; justify-content: flex-end; }
-#site-nav a, .folder-toggle { font-family: var(--heading); font-weight: 700; font-size: .9rem; text-transform: uppercase; letter-spacing: .12em; text-decoration: none; }
+#site-nav a, .folder-toggle { font-family: var(--heading); font-weight: 700; font-size: .9rem; line-height: 1.5; text-transform: uppercase; letter-spacing: .12em; text-decoration: none; }
+.folder { display: flex; align-items: center; }
+.folder-toggle { margin: 0; vertical-align: baseline; -webkit-appearance: none; appearance: none; }
 #site-nav > a:hover, .folder-items a:hover, .folder-toggle:hover { text-decoration: underline; text-underline-offset: 4px; }
 .folder { position: relative; }
 .folder-toggle { background: none; border: 0; padding: 0; cursor: pointer; color: inherit; }
@@ -99,4 +101,14 @@ figcaption p { margin: 0; }
 @media (max-width: 767px) {
   .fe { display: flex; flex-direction: column; gap: 1.2rem; }
   .feb.img img { height: auto; }
+}
+
+/* Studio Techniques article: audio examples beside the paragraph that discusses them */
+.tech { display: grid; grid-template-columns: 17fr 6fr; column-gap: 3rem; max-width: 1300px; margin: 0 auto; }
+.tech > * { grid-column: 1; }
+.tech > .pair { grid-column: 1 / -1; display: grid; grid-template-columns: 17fr 6fr; column-gap: 3rem; align-items: start; }
+.tech aside figure { margin-bottom: 1rem; }
+@media (max-width: 767px) {
+  .tech, .tech > .pair { grid-template-columns: 1fr; }
+  .tech aside { margin-bottom: 1.5rem; }
 }
